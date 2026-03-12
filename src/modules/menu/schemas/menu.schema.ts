@@ -20,19 +20,27 @@ export class MealItem {
   longitude: number;
 }
 
-@Schema({ timestamps: true,versionKey: false })
+export class MealTimeMenu {
+  @Prop({ required: true, type: MealItem })
+  main: MealItem;
+
+  @Prop({ required: true, type: [MealItem] })
+  alternatives: MealItem[];
+}
+
+@Schema({ timestamps: true, versionKey: false })
 export class Menu {
   @Prop({ required: true, type: Date, unique: true })
   date: Date;
 
-  @Prop({ required: true, type: MealItem })
-  breakfast: MealItem;
+  @Prop({ required: true, type: MealTimeMenu })
+  breakfast: MealTimeMenu;
 
-  @Prop({ required: true, type: MealItem })
-  lunch: MealItem;
+  @Prop({ required: true, type: MealTimeMenu })
+  lunch: MealTimeMenu;
 
-  @Prop({ required: true, type: MealItem })
-  dinner: MealItem;
+  @Prop({ required: true, type: MealTimeMenu })
+  dinner: MealTimeMenu;
 
   @Prop({ type: Types.ObjectId, ref: 'User' })
   generated_by: Types.ObjectId;

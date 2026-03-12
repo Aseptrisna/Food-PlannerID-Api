@@ -5,6 +5,7 @@ import {
   UseGuards,
   Request,
   NotFoundException,
+  Query,
 } from '@nestjs/common';
 import { MenuService } from './menu.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -33,7 +34,20 @@ export class MenuController {
 
   @UseGuards(JwtAuthGuard)
   @Post('generate')
-  async generateMenu(@Request() req) {
-    return this.menuService.generateMenuForUser(req.user.userId);
+  async generateMenu(
+    @Request() req,
+    @Query('force') force?: string,
+  ) {
+    const forceRegenerate = force === 'true';
+    return this.menuService.generateMenuForUser(
+      req.user.userId,
+      forceRegenerate,
+    );
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Post('regenerate')
+  async regenerateMenu(@Request() req) {
+    return this.menuService.generateMenuForUser(req.user.userId, true);
   }
 }

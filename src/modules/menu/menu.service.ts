@@ -15,8 +15,13 @@ export class MenuService {
     private usersService: UsersService,
   ) {}
 
-  async generateMenuForUser(userId: string): Promise<MenuDocument> {
-    this.logger.log(`Generating menu for user: ${userId}`);
+  async generateMenuForUser(
+    userId: string,
+    forceRegenerate: boolean = false,
+  ): Promise<MenuDocument> {
+    this.logger.log(
+      `Generating menu for user: ${userId} (force: ${forceRegenerate})`,
+    );
 
     // Get user preferences
     const user = await this.usersService.findById(userId);
@@ -32,7 +37,7 @@ export class MenuService {
 
     const existingMenu = await this.menuModel.findOne({ date: today });
 
-    if (existingMenu) {
+    if (existingMenu && !forceRegenerate) {
       this.logger.log('Menu already exists for today, returning cached menu');
       return existingMenu;
     }
@@ -40,12 +45,40 @@ export class MenuService {
     // Generate new menu with AI
     const menuData = await this.aiService.generateMenuWithRetry(dislikedFoods);
 
+    if (existingMenu && forceRegenerate) {
+      // Update existing menu
+      this.logger.log('Force regenerating menu, updating existing...');
+      existingMenu.breakfast = {
+        main: menuData.breakfast.main,
+        alternatives: menuData.breakfast.alternatives,
+      };
+      existingMenu.lunch = {
+        main: menuData.lunch.main,
+        alternatives: menuData.lunch.alternatives,
+      };
+      existingMenu.dinner = {
+        main: menuData.dinner.main,
+        alternatives: menuData.dinner.alternatives,
+      };
+      existingMenu.generated_by = userId;
+      return existingMenu.save();
+    }
+
     // Save to database
     const menu = new this.menuModel({
       date: today,
-      breakfast: menuData.breakfast,
-      lunch: menuData.lunch,
-      dinner: menuData.dinner,
+      breakfast: {
+        main: menuData.breakfast.main,
+        alternatives: menuData.breakfast.alternatives,
+      },
+      lunch: {
+        main: menuData.lunch.main,
+        alternatives: menuData.lunch.alternatives,
+      },
+      dinner: {
+        main: menuData.dinner.main,
+        alternatives: menuData.dinner.alternatives,
+      },
       generated_by: userId,
     });
 
@@ -72,9 +105,18 @@ export class MenuService {
     // Save to database
     const menu = new this.menuModel({
       date: today,
-      breakfast: menuData.breakfast,
-      lunch: menuData.lunch,
-      dinner: menuData.dinner,
+      breakfast: {
+        main: menuData.breakfast.main,
+        alternatives: menuData.breakfast.alternatives,
+      },
+      lunch: {
+        main: menuData.lunch.main,
+        alternatives: menuData.lunch.alternatives,
+      },
+      dinner: {
+        main: menuData.dinner.main,
+        alternatives: menuData.dinner.alternatives,
+      },
     });
 
     return menu.save();

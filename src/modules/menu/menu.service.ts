@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { Menu, MenuDocument } from './schemas/menu.schema';
 import { AiService, DailyMenuRecommendation } from '../ai/ai.service';
 import { UsersService } from '../users/users.service';
@@ -60,7 +60,7 @@ export class MenuService {
         main: menuData.dinner.main,
         alternatives: menuData.dinner.alternatives,
       };
-      existingMenu.generated_by = userId;
+      existingMenu.generated_by = new Types.ObjectId(userId);
       return existingMenu.save();
     }
 
@@ -79,7 +79,7 @@ export class MenuService {
         main: menuData.dinner.main,
         alternatives: menuData.dinner.alternatives,
       },
-      generated_by: userId,
+      generated_by: new Types.ObjectId(userId),
     });
 
     return menu.save();

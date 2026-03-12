@@ -84,29 +84,53 @@ export const buildDailyMenuEmail = (
 
   <div class="meal-card">
     <div class="meal-title">🌅 Sarapan</div>
-    <div class="meal-info"><strong>Menu:</strong> ${menu.breakfast.menu}</div>
+    <div class="meal-info"><strong>⭐ Rekomendasi Utama:</strong> ${menu.breakfast.main.menu}</div>
     <div class="meal-info">
-      <span class="restaurant-name">📍 ${menu.breakfast.restaurant}</span>
+      <span class="restaurant-name">📍 ${menu.breakfast.main.restaurant}</span>
     </div>
-    <div class="meal-info">${menu.breakfast.address}</div>
+    <div class="meal-info">${menu.breakfast.main.address}</div>
+    ${menu.breakfast.alternatives.length > 0 ? `
+      <div class="meal-info" style="margin-top: 10px;"><strong>Pilihan Lain:</strong></div>
+      ${menu.breakfast.alternatives.map(alt => `
+        <div class="meal-info" style="margin-left: 10px;">
+          • ${alt.menu} - ${alt.restaurant}
+        </div>
+      `).join('')}
+    ` : ''}
   </div>
 
   <div class="meal-card">
     <div class="meal-title">☀️ Makan Siang</div>
-    <div class="meal-info"><strong>Menu:</strong> ${menu.lunch.menu}</div>
+    <div class="meal-info"><strong>⭐ Rekomendasi Utama:</strong> ${menu.lunch.main.menu}</div>
     <div class="meal-info">
-      <span class="restaurant-name">📍 ${menu.lunch.restaurant}</span>
+      <span class="restaurant-name">📍 ${menu.lunch.main.restaurant}</span>
     </div>
-    <div class="meal-info">${menu.lunch.address}</div>
+    <div class="meal-info">${menu.lunch.main.address}</div>
+    ${menu.lunch.alternatives.length > 0 ? `
+      <div class="meal-info" style="margin-top: 10px;"><strong>Pilihan Lain:</strong></div>
+      ${menu.lunch.alternatives.map(alt => `
+        <div class="meal-info" style="margin-left: 10px;">
+          • ${alt.menu} - ${alt.restaurant}
+        </div>
+      `).join('')}
+    ` : ''}
   </div>
 
   <div class="meal-card">
     <div class="meal-title">🌙 Makan Malam</div>
-    <div class="meal-info"><strong>Menu:</strong> ${menu.dinner.menu}</div>
+    <div class="meal-info"><strong>⭐ Rekomendasi Utama:</strong> ${menu.dinner.main.menu}</div>
     <div class="meal-info">
-      <span class="restaurant-name">📍 ${menu.dinner.restaurant}</span>
+      <span class="restaurant-name">📍 ${menu.dinner.main.restaurant}</span>
     </div>
-    <div class="meal-info">${menu.dinner.address}</div>
+    <div class="meal-info">${menu.dinner.main.address}</div>
+    ${menu.dinner.alternatives.length > 0 ? `
+      <div class="meal-info" style="margin-top: 10px;"><strong>Pilihan Lain:</strong></div>
+      ${menu.dinner.alternatives.map(alt => `
+        <div class="meal-info" style="margin-left: 10px;">
+          • ${alt.menu} - ${alt.restaurant}
+        </div>
+      `).join('')}
+    ` : ''}
   </div>
 
   <div class="footer">

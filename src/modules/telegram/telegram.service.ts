@@ -121,19 +121,31 @@ Halo ${userName},
 Berikut adalah rekomendasi menu untuk hari ini di Bandar Lampung:
 
 🌅 <b>SARAPAN</b>
-🍴 ${menu.breakfast.menu}
-📍 ${menu.breakfast.restaurant}
-📌 ${menu.breakfast.address}
+⭐ <b>Rekomendasi Utama:</b>
+🍴 ${menu.breakfast.main.menu}
+📍 ${menu.breakfast.main.restaurant}
+📌 ${menu.breakfast.main.address}
+${menu.breakfast.alternatives.length > 0 ? `
+<b>Pilihan Lain:</b>
+${menu.breakfast.alternatives.map(alt => `• ${alt.menu} - ${alt.restaurant}`).join('\n')}` : ''}
 
 ☀️ <b>MAKAN SIANG</b>
-🍴 ${menu.lunch.menu}
-📍 ${menu.lunch.restaurant}
-📌 ${menu.lunch.address}
+⭐ <b>Rekomendasi Utama:</b>
+🍴 ${menu.lunch.main.menu}
+📍 ${menu.lunch.main.restaurant}
+📌 ${menu.lunch.main.address}
+${menu.lunch.alternatives.length > 0 ? `
+<b>Pilihan Lain:</b>
+${menu.lunch.alternatives.map(alt => `• ${alt.menu} - ${alt.restaurant}`).join('\n')}` : ''}
 
 🌙 <b>MAKAN MALAM</b>
-🍴 ${menu.dinner.menu}
-📍 ${menu.dinner.restaurant}
-📌 ${menu.dinner.address}
+⭐ <b>Rekomendasi Utama:</b>
+🍴 ${menu.dinner.main.menu}
+📍 ${menu.dinner.main.restaurant}
+📌 ${menu.dinner.main.address}
+${menu.dinner.alternatives.length > 0 ? `
+<b>Pilihan Lain:</b>
+${menu.dinner.alternatives.map(alt => `• ${alt.menu} - ${alt.restaurant}`).join('\n')}` : ''}
 
 Selamat menikmati makanan Anda! 😊
       `.trim();
